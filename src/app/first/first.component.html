@@ -1,0 +1,66 @@
+<p>first works!</p>
+
+
+
+<h1>{{name}}    </h1>
+<h2> {{age}}</h2>
+
+<button (click)="change()">      click me    </button>
+
+<br>
+
+
+
+
+<input type="text" [(ngModel)]="text" >
+<p> {{text}}
+</p>
+
+<p *ngIf=" display == true">hello yolio</p>
+
+
+<img  *ngIf="display == true" [src] ="url" alt="" >
+<button (click)="display =!display"> click me</button>
+
+
+
+<div *ngFor="let item of students">
+
+<ng-container *ngIf="item. age > 20">
+<h1> {{ item.name }} </h1>
+<p> {{ item.age }} </p>
+
+</ng-container>
+
+
+
+
+</div>
+
+<div [ngSwitch]="color">
+
+<p *ngSwitchCase=" 'red' " > this is red </p>
+<p *ngSwitchCase=" 'blue' "> this is blue </p>
+<p *ngSwitchCase=" 'yellow' "> this is yellow </p>
+
+</div>
+
+
+<div [ngStyle]=" { 'background-color': user.color } " >
+
+<h1> {{user.name}} </h1>
+<p> {{ user.age }} </p>
+
+</div>
+
+
+<div *ngFor="let item of students"
+     [ngClass]="{
+       'bg-danger': item.age < 20,
+       'bg-success': item.age > 20,
+     }">
+
+  <h1>{{ item.name }}</h1>
+  <p>{{ item.age }}</p>
+
+</div>
